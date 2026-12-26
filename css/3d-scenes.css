@@ -1,0 +1,116 @@
+.scene-canvas,
+.tech-scene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 65%, rgba(255, 87, 34, 0.10), transparent 24%),
+    linear-gradient(145deg, #08090B 0%, #121417 55%, #08090B 100%);
+}
+
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.scene-canvas.is-unavailable {
+  background: transparent;
+  pointer-events: none;
+}
+
+.tech-scene canvas,
+.scene-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.showcase-reference {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #08090B;
+}
+
+.showcase-reference iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.scene-loading {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 8px 10px;
+  border: 1px solid #282B30;
+  border-radius: 4px;
+  background: rgba(8, 9, 11, 0.88);
+  color: #92969D;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.scene-loading::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF5722;
+  box-shadow: 0 0 12px rgba(255, 87, 34, 0.75);
+}
+
+.scene-canvas.is-loaded .scene-loading {
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.scene-reset {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #303033;
+  border-radius: 4px;
+  background: rgba(8, 9, 11, 0.86);
+  color: #F5F5F5;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.scene-reset:hover,
+.scene-reset:focus-visible {
+  border-color: #FF5722;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  .scene-reset {
+    min-height: 32px;
+    padding: 6px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-loading,
+  .scene-reset {
+    transition: none;
+  }
+}
